@@ -121,8 +121,8 @@ Before you begin, ensure you have the following installed:
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/yourusername/mamta-store-pos.git
-cd mamta-store-pos
+git clone https://github.com/AmitPatil8221/POS-Web-Application.git
+cd POS-Web-Application
 ```
 
 ### 2. Database Setup
