@@ -1,4 +1,4 @@
-# 🛒 MAMTA STORE - Point of Sale System
+# 🛒 Point of Sale System
 
 <div align="center">
 
