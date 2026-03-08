@@ -163,11 +163,11 @@ export const useSales = () => {
         }
     }, [])
 
-    const getBills = useCallback(async () => {
+    const getBills = useCallback(async (todayOnly = false) => {
         try {
             setLoading(true)
             setError(null)
-            const response = await salesAPI.getBills()
+            const response = await salesAPI.getBills(todayOnly)
             setBills(response.data.data || response.data)
             return response.data.data || response.data
         } catch (err) {

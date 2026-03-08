@@ -77,7 +77,10 @@ router.post('/', (req, res) => {
 
 // GET ALL BILLS WITH ITEMS
 router.get('/', (req, res) => {
-    const billsQuery = 'SELECT sb.*, u.username as employee_username FROM sales_bills sb LEFT JOIN users u ON sb.employee_id = u.id ORDER BY sb.id DESC'
+    const todayOnly = req.query.today === 'true'
+    const billsQuery = todayOnly
+        ? 'SELECT sb.*, u.username as employee_username FROM sales_bills sb LEFT JOIN users u ON sb.employee_id = u.id WHERE DATE(sb.created_at) = CURDATE() ORDER BY sb.id DESC'
+        : 'SELECT sb.*, u.username as employee_username FROM sales_bills sb LEFT JOIN users u ON sb.employee_id = u.id ORDER BY sb.id DESC'
 
     pool.query(billsQuery, (err, bills) => {
         if (err) {

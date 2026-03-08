@@ -643,7 +643,7 @@ MAMTA Grocery Store`
 
             try {
                 await salesAPI.updateWhatsappSent(bill.id);
-                const data = await getBills();
+                const data = await getBills(true);
                 if (Array.isArray(data)) setSavedBills(data);
             } catch (err) {
                 console.error('Failed to update whatsapp status:', err);

@@ -33,19 +33,19 @@ export const authAPI = {
 export const productsAPI = {
     // Get all products from database
     getAllProducts: () => API.get('/products'),
-    
+
     // Add new product to database
     addProduct: (productData) => API.post('/products', productData),
-    
+
     // Update existing product details
     updateProduct: (productId, productData) => API.put(`/products/${productId}`, productData),
-    
+
     // Update only the stock quantity of a product
     updateStock: (productId, stock) => API.put(`/products/stock/${productId}`, { stock }),
-    
+
     // Delete a product from database
     deleteProduct: (productId) => API.delete(`/products/${productId}`),
-    
+
     // Get purchase/sale history of a specific product
     getProductHistory: (productId) => API.get(`/products/${productId}/history`),
 }
@@ -54,13 +54,13 @@ export const productsAPI = {
 export const salesAPI = {
     // Save a new sales bill to database
     saveBill: (billData) => API.post('/sales', billData),
-    
-    // Get all sales bills
-    getBills: () => API.get('/sales'),
-    
+
+    // Get all sales bills (pass todayOnly=true to get only today's bills)
+    getBills: (todayOnly = false) => API.get(`/sales${todayOnly ? '?today=true' : ''}`),
+
     // Update payment information for a bill
     updateBillPayment: (billId, paymentData) => API.put(`/sales/${billId}`, paymentData),
-    
+
     // Mark that WhatsApp message was sent for this bill
     updateWhatsappSent: (billId) => API.put(`/sales/${billId}/whatsapp`),
 }
@@ -69,10 +69,10 @@ export const salesAPI = {
 export const purchasesAPI = {
     // Save a new purchase bill to database
     savePurchaseBill: (purchaseData) => API.post('/purchases', purchaseData),
-    
+
     // Get all purchase bills
     getPurchases: () => API.get('/purchases'),
-    
+
     // Update payment information for a purchase bill
     updatePurchasePayment: (billId, paymentData) => API.put(`/purchases/${billId}`, paymentData),
 }
@@ -81,13 +81,13 @@ export const purchasesAPI = {
 export const usersAPI = {
     // Get all users/employees
     getAllUsers: () => API.get('/users'),
-    
+
     // Add new user/employee
     addUser: (userData) => API.post('/users', userData),
-    
+
     // Delete a user/employee
     deleteUser: (userId) => API.delete(`/users/${userId}`),
-    
+
     // Update login credentials (username/password)
     updateCredentials: (credentialsData) => API.put('/users/credentials', credentialsData),
 }

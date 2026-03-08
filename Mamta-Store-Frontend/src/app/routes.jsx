@@ -15,7 +15,7 @@ export default function AppRoutes() {
     // Fetch bills when user logs in
     useEffect(() => {
         if (userRole) {
-            getBills().then((bills) => {
+            getBills(true).then((bills) => {
                 if (bills && Array.isArray(bills)) {
                     setSavedBills(bills)
                 }
